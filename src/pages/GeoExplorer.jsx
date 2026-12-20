@@ -39,7 +39,7 @@ export default function GeoExplorer() {
   const fetchLocations = async (lat, lng, rad) => {
     setLoading(true);
     try {
-      const response = await fetch(`http://127.0.0.1:8000/api/geo/nearby?lat=${lat}&lng=${lng}&radius=${rad}`);
+      const response = await fetch(`/api/geo/nearby?lat=${lat}&lng=${lng}&radius=${rad}`);
       const data = await response.json();
       setLocations(data);
     } catch (error) {

@@ -67,7 +67,7 @@ export default function QueryLab() {
     const start = performance.now();
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/execute-query', {
+      const response = await fetch('/api/execute-query', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ db_type: dbType, query: query })
@@ -122,7 +122,7 @@ export default function QueryLab() {
     setIsBenchmarking(true);
     setBenchmark(null);
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/benchmark');
+      const response = await fetch('/api/benchmark');
       const data = await response.json();
       setBenchmark(data);
     } catch (err) {
@@ -136,7 +136,7 @@ export default function QueryLab() {
     setExplainResult(null);
     setError(null);
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/explain-query', {
+      const response = await fetch('/api/explain-query', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ db_type: 'MongoDB', query: query })

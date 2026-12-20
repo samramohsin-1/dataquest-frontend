@@ -32,7 +32,7 @@ export default function DataExplorer() {
 
   const fetchData = () => {
     setLoading(true);
-    fetch(`http://127.0.0.1:8000/api/records/mongo?skip=${page * limit}&limit=${limit}&search=${searchQuery}`)
+    fetch(`/api/records/mongo?skip=${page * limit}&limit=${limit}&search=${searchQuery}`)
       .then(res => res.json())
       .then(data => {
         setRecords(data.data);
@@ -53,7 +53,7 @@ export default function DataExplorer() {
   const handleAddRecord = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/records', {
+      const res = await fetch('/api/records', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -76,7 +76,7 @@ export default function DataExplorer() {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this record?")) return;
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/records/${id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/records/${id}`, { method: 'DELETE' });
       if (res.ok) {
         fetchData(); 
         // Trigger Success Toast
@@ -100,7 +100,7 @@ export default function DataExplorer() {
         
         <div className="flex gap-3">
           <a 
-            href="http://127.0.0.1:8000/api/export-csv"
+            href="/api/export-csv"
             className="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg font-medium transition-colors border border-slate-700 flex items-center gap-2"
           >
             <Download size={18} /> Export CSV

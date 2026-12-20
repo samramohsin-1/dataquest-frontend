@@ -137,7 +137,7 @@ export default function NormalizationStudio() {
   const loadFromMongo = async () => {
     setLoadingDb(true);
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/records/mongo?skip=0&limit=6');
+      const res = await fetch('/api/records/mongo?skip=0&limit=6');
       const json = await res.json();
       const rows = Array.isArray(json.data) ? json.data : Array.isArray(json) ? json : [];
       if (rows.length > 0) {
@@ -157,7 +157,7 @@ export default function NormalizationStudio() {
   const loadFromSql = async () => {
     setLoadingDb(true);
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/records/sql?skip=0&limit=6');
+      const res = await fetch('/api/records/sql?skip=0&limit=6');
       const json = await res.json();
       const rows = Array.isArray(json) ? json : [];
       if (rows.length > 0) {

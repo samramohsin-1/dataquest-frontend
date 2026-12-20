@@ -85,7 +85,7 @@ export default function ShardingLab() {
 
   const loadClusterStats = async (key = shardKey) => {
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/sharding/cluster-stats?shardKey=${key}`);
+      const res = await fetch(`/api/sharding/cluster-stats?shardKey=${key}`);
       const data = await res.json();
       setCluster(data);
     } catch (err) {
@@ -103,7 +103,7 @@ export default function ShardingLab() {
     setResult(null);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/sharding/query', {
+      const res = await fetch('/api/sharding/query', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shardKey, field, value }),

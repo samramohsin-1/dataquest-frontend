@@ -53,7 +53,7 @@ export default function QueryDetective() {
 
     try {
       if (activeChallenge.db === 'SQL') {
-        const res = await fetch('http://127.0.0.1:8000/api/execute-query', {
+        const res = await fetch('/api/execute-query', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ db_type: 'SQL', query: userQuery })
@@ -69,14 +69,14 @@ export default function QueryDetective() {
         }
       } 
       else if (activeChallenge.db === 'MongoDB') {
-        const execRes = await fetch('http://127.0.0.1:8000/api/execute-query', {
+        const execRes = await fetch('/api/execute-query', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ db_type: 'MongoDB', query: userQuery })
         });
         const execData = await execRes.json();
 
-        const explainRes = await fetch('http://127.0.0.1:8000/api/explain-query', {
+        const explainRes = await fetch('/api/explain-query', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ db_type: 'MongoDB', query: userQuery })

@@ -10,7 +10,7 @@ export default function BattleArena() {
   const runBattle = async () => {
     setLoading(true);
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/battle-arena');
+      const res = await fetch('/api/battle-arena');
       const data = await res.json();
       setResults(data);
     } catch (err) {

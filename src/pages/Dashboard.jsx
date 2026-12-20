@@ -17,7 +17,7 @@ export default function Dashboard() {
   const fetchStats = async () => {
     setLoading(true);
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/stats');
+      const res = await fetch('/api/stats');
       const data = await res.json();
       setStats(data);
 

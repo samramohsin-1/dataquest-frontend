@@ -9,7 +9,7 @@ export default function SystemMonitor() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await fetch('http://127.0.0.1:8000/api/system-stats');
+        const response = await fetch('/api/system-stats');
         const data = await response.json();
         
         setStats(data);
