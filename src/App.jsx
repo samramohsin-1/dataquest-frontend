@@ -1,17 +1,19 @@
-import GeoExplorer from './pages/GeoExplorer';
+// File: src/App.jsx
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
+import DatabaseUniverse from './pages/DatabaseUniverse';
 import DataExplorer from './pages/DataExplorer';
+import SchemaViewer from './pages/SchemaViewer';
+import BattleArena from './pages/BattleArena';
+import QueryDetective from './pages/QueryDetective';
 import QueryLab from './pages/QueryLab';
-
-// Temporary placeholders for the remaining modules
-const Placeholder = ({ title }) => (
-  <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500">
-    <h2 className="text-3xl font-bold text-slate-300 mb-2">{title}</h2>
-    <p>This module is under construction.</p>
-  </div>
-);
+import TreeStudio from './pages/TreeStudio';
+import NormalizationStudio from './pages/NormalizationStudio';
+import ShardingLab from './pages/ShardingLab';
+import GeoExplorer from './pages/GeoExplorer';
+import SystemMonitor from './pages/SystemMonitor';
+import MissionMode from './pages/MissionMode';
 
 function App() {
   return (
@@ -19,13 +21,18 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />
+          <Route path="universe" element={<DatabaseUniverse />} />
           <Route path="explorer" element={<DataExplorer />} />
+          <Route path="schema" element={<SchemaViewer />} />
+          <Route path="battle-arena" element={<BattleArena />} />
+          <Route path="detective" element={<QueryDetective />} />
           <Route path="query-lab" element={<QueryLab />} />
-          <Route path="tree-studio" element={<Placeholder title="Index & Tree Studio" />} />
-          <Route path="normalization" element={<Placeholder title="Normalization Lab" />} />
-          <Route path="sharding" element={<Placeholder title="Sharding Lab" />} />
+          <Route path="tree-studio" element={<TreeStudio />} />
+          <Route path="normalization" element={<NormalizationStudio />} />
+          <Route path="sharding" element={<ShardingLab />} />
           <Route path="geo" element={<GeoExplorer />} />
-          <Route path="monitor" element={<Placeholder title="System Monitor" />} />
+          <Route path="monitor" element={<SystemMonitor />} />
+          <Route path="missions" element={<MissionMode />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -1,18 +1,24 @@
+// File: src/components/Sidebar.jsx
 import { NavLink } from 'react-router-dom';
-import { 
-  LayoutDashboard, Database, Terminal, GitBranch, 
-  Table, Network, MapPin, Activity 
+import {
+  LayoutDashboard, Database, Terminal, GitBranch,
+  Table, Network, MapPin, Activity, Swords, Search, Target
 } from 'lucide-react';
 
 const menuItems = [
   { name: 'Dashboard', path: '/', icon: LayoutDashboard },
+  { name: 'Database Universe', path: '/universe', icon: Network },
   { name: 'Data Explorer', path: '/explorer', icon: Database },
-  { name: 'Query Lab', path: '/query-lab', icon: Terminal },
+  { name: 'Schema Diagram', path: '/schema', icon: Table },
+  { name: 'Battle Arena', path: '/battle-arena', icon: Swords },
+  { name: 'Query Detective', path: '/detective', icon: Search },
+  { name: 'Query Studio', path: '/query-lab', icon: Terminal },
   { name: 'Index & Tree Studio', path: '/tree-studio', icon: GitBranch },
-  { name: 'Normalization Lab', path: '/normalization', icon: Table },
-  { name: 'Sharding Lab', path: '/sharding', icon: Network },
+  { name: 'Normalization Studio', path: '/normalization', icon: Table },
+  { name: 'Sharding Studio', path: '/sharding', icon: Network },
   { name: 'Geo Explorer', path: '/geo', icon: MapPin },
   { name: 'System Monitor', path: '/monitor', icon: Activity },
+  { name: 'Mission Mode', path: '/missions', icon: Target },
 ];
 
 export default function Sidebar() {
@@ -37,8 +43,8 @@ export default function Sidebar() {
               to={item.path}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-                  isActive 
-                    ? 'bg-slate-800 text-cyan-400 border-l-4 border-cyan-400' 
+                  isActive
+                    ? 'bg-slate-800 text-cyan-400 border-l-4 border-cyan-400'
                     : 'hover:bg-slate-800/50 hover:text-slate-100'
                 }`
               }
